@@ -20,7 +20,7 @@
         <ul>
             <li><a href="#dashboard"class="active">Dashboard</a></li>
             <li><a href="#my-list">My list</a></li>
-            <li><a href="#favorites">Favosites</a></li>
+            <li><a href="#favorites">Favorites</a></li>
             <li><a href="#explore">Explore</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#settings">Settings</a></li>
@@ -58,18 +58,21 @@
                 </div>
                 <button id="edit-profile">Edit Profile</button>
             </div>
+        
+        <div class="dashboard-featured-layout">
 
         <section class="featured-movie">
+        <span class="featured-badge">Featured</span>
         <div class="featured-content">
-            <span class="featured-badge">Featured</span>
             <h1>Harry Potter</h1>
             <p>The magic never ends.</p>
             <button class="trailer-btn">Watch Trailer</button>
         </div>
-        <img src="assests/images/harry-potter-banner.jpg.jpeg" alt="Harry Potter featured movie" class="featured-image">
+
+         <img src="assests/images/harry-potter-banner.jpg.jpeg" alt="Harry Potter featured movie" class="featured-image">
         </section>
 
-        <aside class="movie-status">
+         <aside class="movie-status">
             <h3>Your movie journey</h3>
             <div class="stat-item">
                 <span>Total movies</span>
@@ -84,7 +87,8 @@
                 <strong>6</strong>
             </div>
         </aside>
-
+        </div>    
+        
         <section class="my-list">
             <div class="section-header">
                 <h2>In my List</h2>
@@ -98,35 +102,90 @@
              </div>
 
             <div class="movie-grid">
-                <div class="movie-card">
+                <div class="movie-card inception-card">
+                    <div class="movie-card-top">
+                        <span class="rating-badge">⭐ 9</span>
+                        <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
+                    </div>
                     <img src="assests/images/inception.jpg.jpeg" alt="Inception movie poster">
                 
                 <div class="movie-info"> 
                      <h3>Inception</h3>
-                     <p>2010 Sci-Fi</p>
-                     <strong>8.8</strong>
+                     <strong>⭐ 9/10</strong>
+                     <div class="movie-meta">
+                        <span>Sci Fi</span>
+                        <span>2010</span>
+                     </div>
+                 </div>
+
+                 <div class="movie-status-actions">
+                    <button class="status-btn to-watch-btn" type="button">To Watch</button>
                  </div>
                 </div>
 
-                <div class="movie-card">
+                <div class="movie-card interstellar-card">
+                    <div class="movie-card-top">
+                        <span class="rating-badge">⭐ 8.3</span>
+                        <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
+                    </div>
                     <img src="assests/images/interstellar.jpg.jpeg" alt="Interstellar movie poster">
                 
                 <div class="movie-info">
                      <h3>Interstellar</h3>
-                     <p>2014 Drama</p>
-                     <strong>8.6</strong>
+                     <strong>⭐ 8.3/10</strong>
+                     <div class="movie-meta">
+                        <span>Drama</span>
+                        <span>2014</span>
+                     </div>
+                 </div>
+                 <div class="movie-status-actions">
+                    <button class="status-btn to watch-btn" type="button">To Watch</button>
                  </div>
                 </div>
               
-                 <div class="movie-card">
+                 <div class="movie-card the batman-card">
+                    <div class="movie-card-top">
+                        <span class="rating-badge">⭐ 8.3</span>
+                        <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
+                    </div>
+
                      <img src="assests/images/batman.jpg.jpeg" alt="The Batman movie poster">
                  
                 <div class="movie-info">
                      <h3>The Batman</h3>
-                     <p>2022 Action</p>
-                     <strong>8.3</strong>
+                     <strong>⭐ 8.3/10</strong>
+                     <div class="movie-meta">
+                        <span>Action</span>
+                        <span>2022</span>
+                     </div>
+                     <div class="status-btn-actions">
+                        <button class="status-btn to-watch-btn" type="button">To Watch</button>
+                     </div>
                   </div>
                 </div>
+
+                <div class="movie-card wednesday-card">
+                <div class="movie-card-top">
+                     <span class="rating-badge">⭐ 8.1</span>
+                     <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
+                </div>
+                     
+                <img src="assests/images/wednesday.jpg.jpeg" alt="Wednesday poster">
+
+                <div class="movie-info">
+                <h3>Wednesday</h3>
+                <strong>⭐ 8.1/10</strong>
+        
+                <div class="movie-meta">
+                <span>Mystery/Comedy</span>
+                <span>2022</span>
+                </div>
+                </div>
+
+                <div class="movie-status-actions">
+                     <button class="status-btn to-watch-btn" type="button">To Watch</button>
+                </div>
+            </div>
             </div>
         </section>
 
@@ -135,6 +194,17 @@
                 <h2>Explore Movies</h2>
                 <p>Discover new movies</p>
             </div>
+
+            <div class="explore-controls">
+            <div class="sort-control">
+            <label for="sort-movies">Sort By:</label>
+            <select id="sort-movies">
+                <option value="newest">Newest First</option>
+                <option value="year">Release Year</option>
+                <option value="name">Movie Name (A-Z)</option>
+            </select>
+        </div>
+    </div>
 
                 <div class="explore-grid">
 
@@ -164,8 +234,17 @@
                             <strong>8.6</strong>
                         </div>
                     </div>
+
+                    <div class="explore-card">
+                        <img src="assests/images/ballerina.jpg.jpeg" alt="Ballerina movie poster">
+                        <div class="movie-info">
+                        <h3>Ballerina</h3>
+                        <p>2025 Action</p>
+                        <strong>7.0</strong>
+                        </div>
+                    </div>
                 </div>
-        </section>
+                </div>
         </section>
 
         <!--My list page-->
