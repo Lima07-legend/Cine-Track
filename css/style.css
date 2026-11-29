@@ -1,7 +1,3 @@
-/* =================================
-   THEME COLORS
-================================= */
-
 /* Light theme */
 :root {
     --bg-color: #f5f5f5;
@@ -24,9 +20,6 @@ body.dark {
     --input-text: #ffffff;
 }
 
-/* =================================
-   GENERAL STYLES
-================================= */
 
 * {
     box-sizing: border-box;
@@ -52,9 +45,6 @@ body {
     min-height: 100vh;
 }
 
-/* =================================
-   LOGO
-================================= */
 
 .logo {
     font-size: 25px;
@@ -73,9 +63,6 @@ body {
     color: var(--text-color);
 }
 
-/* =================================
-   SIDEBAR
-================================= */
 
 .sidebar {
     width: 240px;
@@ -105,9 +92,6 @@ body {
     margin-bottom: 15px;
 }
 
-/* =================================
-   NAVIGATION
-================================= */
 
 .sidebar nav ul {
     list-style: none;
@@ -143,9 +127,6 @@ body {
     color: white;
 }
 
-/* =================================
-   DASHBOARD TOPBAR
-================================= */
 
 .topbar {
     display: flex;
@@ -193,9 +174,6 @@ body {
     opacity: 0.6;
 }
 
-/* =================================
-   THEME TOGGLE
-================================= */
 
 .theme-toggle {
     width: 45px;
@@ -213,9 +191,6 @@ body {
     transform: scale(1.1);
 }
 
-/* =================================
-   PROFILE
-================================= */
 
 .profile {
     cursor: pointer;
@@ -273,9 +248,6 @@ body {
     cursor: pointer;
 }
 
-/* =================================
-   DASHBOARD FEATURED LAYOUT
-================================= */
 
 .dashboard-featured-layout {
     display: grid;
@@ -286,7 +258,6 @@ body {
     margin-bottom: 30px;
 }
 
-/* Featured Movie Banner */
 
 .featured-movie {
     position: relative;
@@ -309,7 +280,6 @@ body {
     z-index: 0;
 }
 
-/* Featured Overlay */
 
 .featured-movie::before {
     content: "";
@@ -324,7 +294,6 @@ body {
     z-index: 1;
 }
 
-/* Featured Information */
 
 .featured-content {
     position: absolute;
@@ -348,7 +317,6 @@ body {
     color: #e0e0e0;
 }
 
-/* Featured Badge */
 
 .featured-badge {
     position: absolute;
@@ -362,7 +330,6 @@ body {
     font-size: 13px;
 }
 
-/* Trailer Button */
 
 .trailer-btn {
     padding: 8px 16px;
@@ -380,9 +347,6 @@ body {
     opacity: 0.9;
 }
 
-/* =================================
-   MOVIE STATISTICS
-================================= */
 
 .movie-status {
     display: flex;
@@ -433,9 +397,6 @@ body {
     color: var(--primary-color);
 }
 
-/* =================================
-   MOVIE SECTIONS
-================================= */
 
 .my-list,
 .explore-movies {
@@ -459,9 +420,6 @@ body {
     font-weight: 600;
 }
 
-/* =================================
-   MOVIE FILTERS
-================================= */
 
 .movie-filters {
     display: flex;
@@ -497,9 +455,6 @@ body {
     outline: none;
 }
 
-/* =================================
-   MOVIE GRIDS
-================================= */
 
 .movie-grid,
 .explore-grid {
@@ -510,9 +465,6 @@ body {
     align-items: stretch;
 }
 
-/* =================================
-   MOVIE CARDS
-================================= */
 
 .movie-card,
 .explore-card {
@@ -541,11 +493,8 @@ body {
     background: #171717;
 }
 
-/* =================================
-   MOVIE POSTER IMAGES
-================================= */
 
-/* Explore Sorting Controls */
+
 .explore-controls {
     display: flex;
     justify-content: flex-end;
@@ -616,7 +565,6 @@ body {
     object-position: center;
 }
 
-/* Dark overlay for poster text */
 
 .movie-card::after,
 .explore-card::after {
@@ -634,9 +582,6 @@ body {
     pointer-events: none;
 }
 
-/* =================================
-   CARD TOP SECTION
-================================= */
 
 .movie-card-top {
     position: absolute;
@@ -650,7 +595,6 @@ body {
     pointer-events: none;
 }
 
-/* Rating Badge */
 
 .rating-badge {
     display: inline-flex;
@@ -666,7 +610,6 @@ body {
     backdrop-filter: blur(8px);
 }
 
-/* Favorite Button */
 
 .favorite-btn {
     display: flex;
@@ -691,9 +634,6 @@ body {
     color: white;
 }
 
-/* =================================
-   MOVIE INFORMATION
-================================= */
 
 .movie-card .movie-info,
 .explore-card .movie-info {
@@ -732,7 +672,6 @@ body {
     font-size: 11px;
 }
 
-/* Genre and release year */
 
 .movie-meta {
     display: flex;
@@ -751,9 +690,6 @@ body {
     font-size: 10px;
 }
 
-/* =================================
-   WATCH / WATCHED BUTTONS
-================================= */
 
 .movie-status-actions,
 .status-btn-actions {
@@ -767,7 +703,6 @@ body {
     padding: 0;
 }
 
-/* Small status button */
 
 .movie-card .status-btn {
     flex: 0 0 auto;
@@ -803,7 +738,6 @@ body {
     color: white;
 }
 
-/* If status buttons are inside movie-info */
 
 .movie-card .movie-info .status-btn-actions {
     position: absolute;
@@ -812,17 +746,11 @@ body {
     padding: 0;
 }
 
-/* =================================
-   EXPLORE CARDS
-================================= */
 
 .explore-card .movie-info {
     bottom: 12px;
 }
 
-/* =================================
-   ADD MOVIE SECTION
-================================= */
 
 .add-movie {
     background-color: var(--card-color);
@@ -831,7 +759,6 @@ body {
     margin-top: 25px;
 }
 
-/* Movie Form */
 
 #movie-form,
 .movie-form {
@@ -840,7 +767,6 @@ body {
     gap: 15px;
 }
 
-/* Form inputs, select fields and textareas */
 
 #movie-form input,
 #movie-form textarea,
@@ -858,7 +784,6 @@ body {
     font-size: 14px;
 }
 
-/* Placeholder colors */
 
 #movie-form input::placeholder,
 #movie-form textarea::placeholder,
@@ -868,7 +793,6 @@ body {
     opacity: 0.6;
 }
 
-/* Dropdown options */
 
 #movie-form select option,
 .movie-form select option {
@@ -876,7 +800,6 @@ body {
     color: var(--input-text);
 }
 
-/* Description Field */
 
 #movie-form textarea,
 .movie-form textarea {
@@ -884,7 +807,6 @@ body {
     resize: vertical;
 }
 
-/* Form Button */
 
 #movie-form button,
 .movie-form button {
@@ -902,9 +824,6 @@ body {
     opacity: 0.85;
 }
 
-/* =================================
-   ABOUT SECTION
-================================= */
 
 .about-content {
     background-color: var(--card-color);
@@ -926,9 +845,6 @@ body {
     margin-bottom: 20px;
 }
 
-/* =================================
-   SETTINGS
-================================= */
 
 .setting-content {
     background-color: var(--card-color);
@@ -975,9 +891,6 @@ body {
     opacity: 0.85;
 }
 
-/* =================================
-   TABLET SCREEN
-================================= */
 
 @media (max-width: 1100px) {
     .movie-grid,
@@ -1014,10 +927,6 @@ body {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
-
-/* =================================
-   PHONE SCREEN
-================================= */
 
 @media (max-width: 600px) {
     .app {
@@ -1140,4 +1049,20 @@ body {
     .explore-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/*favorite and unfavorite heart*/
+.favorite-btn {
+    color: gray !important;
+    font-size: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.favorite-btn.active {
+    color: red;
+    transform: scale(1.2);
 }
