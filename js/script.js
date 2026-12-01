@@ -1,27 +1,23 @@
 document.addEventListener("DOMContentLoaded", function() {
 
-    // =================================
-    // 1. THEME TOGGLE
-    // =================================
 
-    const themeToggle = document.getElementById("theme-toggle");
-    const themeIcon = document.getElementById("theme-icon");
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
 
-    if (themeToggle) {
-        themeToggle.addEventListener("click", function() {
-            document.body.classList.toggle("dark");
+/*theme toogle*/
+if (themeToggle) {
+    themeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark");
 
-            if (themeIcon) {
-                themeIcon.textContent =
-                    document.body.classList.contains("dark") ? "🌙" : "☀️";
+    if (themeIcon) {
+    themeIcon.textContent =
+     document.body.classList.contains("dark") ? "🌙" : "☀️";
             }
         });
     }
 
 
-    // =================================
-    // 2. NAVIGATION
-    // =================================
+//  NAVIGATION
 
     const navLinks = document.querySelectorAll(".nav-link");
     const pages = document.querySelectorAll(".page");
@@ -51,9 +47,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // =================================
-    // 3. MOVIE DATA
-    // =================================
+// MOVIE DATA
 
     const movies = [
         {
@@ -103,9 +97,7 @@ document.addEventListener("DOMContentLoaded", function() {
     ];
 
 
-    // =================================
-    // 4. HTML SAFETY HELPER
-    // =================================
+// HTML SAFETY HELPER
 
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function(character) {
@@ -122,9 +114,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // =================================
-    // 5. DISPLAY MOVIE CARDS
-    // =================================
+// DISPLAY MOVIE CARDS
 
     const movieContainer = document.getElementById("movie-container");
     const myListContainer = document.getElementById("my-list-container");
@@ -223,9 +213,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // =================================
-    // 6. DISPLAY STATISTICS
-    // =================================
+// DISPLAY STATISTICS
 
     function displayStats() {
 
@@ -251,9 +239,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // =================================
-    // 7. FAVORITE AND WATCH STATUS
-    // =================================
+// FAVORITE AND WATCH STATUS
 
     document.addEventListener("click", function(event) {
 
@@ -285,9 +271,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // =================================
-    // 8. SEARCH MOVIES
-    // =================================
+// SEARCH MOVIES
 
     const searchInput = document.getElementById("movie-search");
 
@@ -299,9 +283,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // =================================
-    // 9. FILTER MOVIES
-    // =================================
+// FILTER MOVIES
 
     const filterGroups = document.querySelectorAll(".movie-filters");
 
@@ -405,9 +387,8 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-// =================================
-    // 10. ADD NEW MOVIES
-    // =================================
+
+// ADD NEW MOVIES
 
     const movieForm = document.getElementById("movie-form");
 
@@ -481,9 +462,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // =================================
-    // 11. PROFILE DROPDOWN
-    // =================================
+// PROFILE DROPDOWN
 
     const profileBtn = document.getElementById("profile-btn");
     const profilePanel = document.getElementById("profile-panel");
@@ -519,10 +498,7 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
 
-    // =================================
-    // INITIAL DISPLAY
-    // =================================
-
+    
     displayMovies();
 
 });
