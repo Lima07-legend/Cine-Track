@@ -59,6 +59,7 @@
             </header>
 
 
+            <!-- PROFILE PANEL -->
             <div class="profile-panel" id="profile-panel">
 
                 <button id="close-profile" type="button">Close</button>
@@ -103,24 +104,25 @@
 
                     <div class="stat-item">
                         <span>Total movies</span>
-                        <strong>24</strong>
+                        <strong>4</strong>
                     </div>
 
                     <div class="stat-item">
                         <span>Watched</span>
-                        <strong>12</strong>
+                        <strong>0</strong>
                     </div>
 
                     <div class="stat-item">
                         <span>Favorites</span>
-                        <strong>6</strong>
+                        <strong>0</strong>
                     </div>
 
                 </aside>
 
             </div>
 
-        
+
+            <!-- MY MOVIE LIST -->
             <section class="my-list">
 
                 <div class="section-header">
@@ -135,117 +137,13 @@
                     <button class="filter-btn" type="button">Favorites</button>
                 </div>
 
-                <div class="movie-grid">
-
-            
-                    <div class="movie-card inception-card">
-
-                        <div class="movie-card-top">
-                            <span class="rating-badge">⭐ 9</span>
-                            <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
-                        </div>
-
-                        <img src="assests/images/inception.jpg.jpeg" alt="Inception movie poster">
-
-                        <div class="movie-info">
-                            <h3>Inception</h3>
-                            <strong>⭐ 9/10</strong>
-
-                            <div class="movie-meta">
-                                <span>Sci-Fi</span>
-                                <span>2010</span>
-                            </div>
-                        </div>
-
-                        <div class="movie-status-actions">
-                            <button class="status-btn to-watch-btn" type="button">To Watch</button>
-                        </div>
-
-                    </div>
-
-
-                    <div class="movie-card interstellar-card">
-
-                        <div class="movie-card-top">
-                            <span class="rating-badge">⭐ 8.3</span>
-                            <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
-                        </div>
-
-                        <img src="assests/images/interstellar.jpg.jpeg" alt="Interstellar movie poster">
-
-                        <div class="movie-info">
-                            <h3>Interstellar</h3>
-                            <strong>⭐ 8.3/10</strong>
-
-                            <div class="movie-meta">
-                                <span>Drama</span>
-                                <span>2014</span>
-                            </div>
-                        </div>
-
-                        <div class="movie-status-actions">
-                            <button class="status-btn to-watch-btn" type="button">To Watch</button>
-                        </div>
-
-                    </div>
-
-    
-                    <div class="movie-card the-batman-card">
-
-                        <div class="movie-card-top">
-                            <span class="rating-badge">⭐ 8.3</span>
-                            <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
-                        </div>
-
-                        <img src="assests/images/batman.jpg.jpeg" alt="The Batman movie poster">
-
-                        <div class="movie-info">
-                            <h3>The Batman</h3>
-                            <strong>⭐ 8.3/10</strong>
-
-                            <div class="movie-meta">
-                                <span>Action</span>
-                                <span>2022</span>
-                            </div>
-                        </div>
-
-                        <div class="movie-status-actions">
-                            <button class="status-btn to-watch-btn" type="button">To Watch</button>
-                        </div>
-
-                    </div>
-
-
-                    <div class="movie-card wednesday-card">
-
-                        <div class="movie-card-top">
-                            <span class="rating-badge">⭐ 8.1</span>
-                            <button class="favorite-btn" type="button" aria-label="Add to favorites">♥️</button>
-                        </div>
-
-                        <img src="assests/images/wednesday.jpg.jpeg" alt="Wednesday poster">
-
-                        <div class="movie-info">
-                            <h3>Wednesday</h3>
-                            <strong>⭐ 8.1/10</strong>
-
-                            <div class="movie-meta">
-                                <span>Mystery/Comedy</span>
-                                <span>2022</span>
-                            </div>
-                        </div>
-
-                        <div class="movie-status-actions">
-                            <button class="status-btn to-watch-btn" type="button">To Watch</button>
-                        </div>
-
-                    </div>
-
+                <div class="movie-grid" id="movie-container">
                 </div>
 
             </section>
 
 
+            <!-- EXPLORE MOVIES -->
             <section class="explore-movies">
 
                 <div class="section-header">
@@ -344,42 +242,11 @@
 
             </div>
 
-            <div class="movie-grid">
-
-                <div class="movie-card">
-                    <img src="assests/images/inception.jpg.jpeg" alt="Inception movie poster">
-
-                    <div class="movie-info">
-                        <h3>Inception</h3>
-                        <p>2010 Sci-Fi</p>
-                        <strong>8.8</strong>
-                    </div>
-                </div>
-
-                <div class="movie-card">
-                    <img src="assests/images/interstellar.jpg.jpeg" alt="Interstellar movie poster">
-
-                    <div class="movie-info">
-                        <h3>Interstellar</h3>
-                        <p>2014 Drama</p>
-                        <strong>8.6</strong>
-                    </div>
-                </div>
-
-                <div class="movie-card">
-                    <img src="assests/images/batman.jpg.jpeg" alt="The Batman movie poster">
-
-                    <div class="movie-info">
-                        <h3>The Batman</h3>
-                        <p>2022 Action</p>
-                        <strong>8.3</strong>
-                    </div>
-                </div>
-
+            <div class="movie-grid" id="my-list-container">
             </div>
 
         </section>
-    
+
 
 
         <!-- FAVORITES PAGE -->
@@ -391,7 +258,6 @@
             </div>
 
             <div class="movie-grid" id="favorites-grid">
-                <!-- Favorite movies will appear here when added. -->
             </div>
 
             <p id="favorites-empty">
@@ -410,12 +276,16 @@
                 <p>Discover movies and add them to your collection</p>
             </div>
 
-    
+
             <div class="explore-search">
 
-                <input type="text" placeholder="Search for a movie...">
+                <input
+                    type="text"
+                    id="explore-search-input"
+                    placeholder="Search for a movie..."
+                >
 
-                <button type="button">Search</button>
+                <button type="button" id="explore-search-button">Search</button>
 
             </div>
 
@@ -426,21 +296,48 @@
 
                 <form id="movie-form">
 
-                    <input type="text" placeholder="Movie title" required>
-
-                    <input type="text" placeholder="Genre" required>
+                    <input
+                        type="text"
+                        id="movie-title"
+                        placeholder="Movie title"
+                        required
+                    >
 
                     <input
                         type="number"
+                        id="movie-year"
+                        placeholder="Release year"
+                        min="1888"
+                        max="2100"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="movie-genre"
+                        placeholder="Genre"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="movie-rating"
                         placeholder="Your rating (0-10)"
                         min="0"
                         max="10"
                         step="0.1"
                     >
 
-                    <textarea placeholder="Movie description"></textarea>
+                    <textarea
+                        id="movie-description"
+                        placeholder="Movie description"
+                    ></textarea>
 
-                    <input type="text" placeholder="Movie poster image path">
+                    <input
+                        type="file"
+                        id="movie-image"
+                        placeholder="image/*"
+                    >
 
                     <button type="submit">Add Movie</button>
 
@@ -449,7 +346,7 @@
             </div>
 
 
-            <div class="explore-grid">
+            <div class="explore-grid" id="explore-grid">
             </div>
 
         </section>
