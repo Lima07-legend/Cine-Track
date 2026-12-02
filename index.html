@@ -300,8 +300,7 @@
                         type="text"
                         id="movie-title"
                         placeholder="Movie title"
-                        required
-                    >
+                        required>
 
                     <input
                         type="number"
@@ -309,15 +308,13 @@
                         placeholder="Release year"
                         min="1888"
                         max="2100"
-                        required
-                    >
+                        required>
 
                     <input
                         type="text"
                         id="movie-genre"
                         placeholder="Genre"
-                        required
-                    >
+                        required>
 
                     <input
                         type="number"
@@ -325,19 +322,16 @@
                         placeholder="Your rating (0-10)"
                         min="0"
                         max="10"
-                        step="0.1"
-                    >
+                        step="0.1">
 
                     <textarea
                         id="movie-description"
-                        placeholder="Movie description"
-                    ></textarea>
+                        placeholder="Movie description"></textarea>
 
                     <input
                         type="file"
                         id="movie-image"
-                        placeholder="image/*"
-                    >
+                        placeholder="image/*">
 
                     <button type="submit">Add Movie</button>
 
@@ -413,6 +407,46 @@
             </div>
 
         </section>
+
+        <!-- MOVIE DETAILS DIALOG -->
+<dialog id="movie-dialog" class="movie-dialog">
+
+    <button
+        type="button"
+        id="close-dialog"
+        class="close-dialog"
+        aria-label="Close dialog"
+    >
+        &times;
+    </button>
+
+    <div class="dialog-content">
+
+        <img
+            id="dialog-image"
+            src=""
+            alt="Movie poster"
+        >
+
+        <div class="dialog-info">
+
+            <h2 id="dialog-title"></h2>
+
+            <div class="dialog-meta">
+                <span id="dialog-genre"></span>
+                <span id="dialog-year"></span>
+                <span id="dialog-rating"></span>
+            </div>
+
+            <h3>About this movie</h3>
+
+            <p id="dialog-description"></p>
+
+        </div>
+
+    </div>
+
+</dialog>
 
     </main>
 

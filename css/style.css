@@ -1056,3 +1056,291 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   CINETRACK - MAGIC MOVIE DETAILS MODAL
+===================================== */
+
+.movie-dialog {
+    width: 90%;
+    max-width: 880px;
+    max-height: 88vh;
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+
+    border: 1px solid rgba(160, 110, 255, 0.35);
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(119, 70, 210, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(135deg, #171322, #09080f);
+
+    color: #ffffff;
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.75),
+        0 0 50px rgba(145, 85, 255, 0.18);
+
+    animation: modalAppear 0.55s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Background blur */
+
+.movie-dialog::backdrop {
+    background: rgba(5, 3, 12, 0.82);
+    backdrop-filter: blur(12px);
+    animation: backdropAppear 0.4s ease;
+}
+
+/* Modal entrance animation */
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdropAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Main content */
+
+.dialog-content {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    padding: 45px;
+    position: relative;
+}
+
+/* Movie poster */
+
+#dialog-image {
+    width: 270px;
+    height: 390px;
+    flex-shrink: 0;
+
+    object-fit: cover;
+    border-radius: 17px;
+
+    border: 1px solid rgba(185, 140, 255, 0.6);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(150, 90, 255, 0.35);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+#dialog-image:hover {
+    transform: scale(1.045) rotate(-1deg);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 45px rgba(170, 110, 255, 0.55);
+}
+
+/* Information area */
+
+.dialog-info {
+    flex: 1;
+    min-width: 0;
+    animation: infoAppear 0.8s ease 0.1s both;
+}
+
+@keyframes infoAppear {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Movie title */
+
+.dialog-info h2 {
+    font-size: 35px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+
+    margin: 0 0 22px;
+
+    background: linear-gradient(
+        100deg,
+        #ffffff,
+        #c6a6ff,
+        #9862ef
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Movie metadata */
+
+.dialog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 32px;
+}
+
+.dialog-meta span {
+    padding: 9px 15px;
+
+    border: 1px solid rgba(177, 132, 255, 0.3);
+    border-radius: 30px;
+
+    background: rgba(145, 91, 230, 0.13);
+    color: #d7c1ff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    backdrop-filter: blur(8px);
+
+    transition: all 0.3s ease;
+}
+
+.dialog-meta span:hover {
+    background: rgba(145, 91, 230, 0.3);
+    border-color: #ae83ff;
+    transform: translateY(-3px);
+}
+
+/* Description heading */
+
+.dialog-info h3 {
+    font-size: 19px;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.dialog-info h3::after {
+    content: "";
+    display: block;
+
+    width: 48px;
+    height: 3px;
+
+    margin-top: 10px;
+    border-radius: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #a66cff,
+        #6840bd
+    );
+}
+
+/* Movie description */
+
+.dialog-info p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #c7c1d3;
+}
+
+/* Close button */
+
+.close-dialog {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(180, 140, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(150, 100, 230, 0.12);
+    color: #ffffff;
+    font-size: 26px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    z-index: 10;
+    pointer-events: all;
+}
+
+.close-dialog:hover {
+    background: #9862ef;
+    color: #ffffff;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 0 20px rgba(150, 90, 255, 0.5);
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .movie-dialog {
+        width: 93%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .dialog-content {
+        flex-direction: column;
+        gap: 25px;
+        padding: 60px 22px 30px;
+    }
+
+    #dialog-image {
+        width: 190px;
+        height: 270px;
+    }
+
+    .dialog-info {
+        width: 100%;
+    }
+
+    .dialog-info h2 {
+        font-size: 26px;
+    }
+
+    .dialog-meta {
+        margin-bottom: 24px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-dialog,
+    .dialog-info,
+    .movie-dialog::backdrop {
+        animation: none;
+    }
+
+    #dialog-image,
+    .dialog-meta span,
+    .close-dialog {
+        transition: none;
+    }
+}

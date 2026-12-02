@@ -501,4 +501,65 @@ if (themeToggle) {
     
     displayMovies();
 
+    // 1. Select Modal Elements
+const movieDialog = document.getElementById("movie-dialog");
+const closeDialogButton = document.getElementById("close-dialog");
+
+const dialogImage = document.getElementById("dialog-image");
+const dialogTitle = document.getElementById("dialog-title");
+const dialogGenre = document.getElementById("dialog-genre");
+const dialogYear = document.getElementById("dialog-year");
+const dialogRating = document.getElementById("dialog-rating");
+const dialogDescription = document.getElementById("dialog-description");
+
+
+// 2. Open Modal When Movie Card Is Clicked
+document.addEventListener("click", function(event) {
+
+    const card = event.target.closest(".movie-card");
+
+    if (!card) return;
+
+    if (event.target.closest("[data-action]")) return;
+
+    const movieId = Number(card.dataset.id);
+
+    const movie = movies.find(function(item) {
+        return item.id === movieId;
+    });
+
+    if (!movie) return;
+
+    dialogImage.src = movie.image || "";
+    dialogImage.alt = movie.title + " poster";
+    dialogImage.hidden = !movie.image;
+
+    dialogTitle.textContent = movie.title;
+    dialogGenre.textContent = movie.genre;
+    dialogYear.textContent = movie.year;
+    dialogRating.textContent = movie.rating + "/10";
+    dialogDescription.textContent =
+        movie.description || "No description available.";
+
+    movieDialog.showModal();
 });
+
+
+// 3. Close Modal Using Close Button
+closeDialogButton.addEventListener("click", function(event) {
+    event.preventDefault();
+    movieDialog.close();
+});
+
+
+// 4. Close Modal When Clicking Outside
+movieDialog.addEventListener("click", function(event) {
+
+    if (event.target === movieDialog) {
+        movieDialog.close();
+    }
+
+});
+
+});
+
