@@ -1,23 +1,26 @@
-/* Light theme */
 :root {
-    --bg-color: #f5f5f5;
-    --card-color: #ffffff;
-    --text-color: #222222;
-    --primary-color: #6c63ff;
-    --border-color: #dddddd;
-    --input-bg: #ffffff;
-    --input-text: #222222;
+    --bg-color: #2C1F33;
+    --card-color: #382D40;
+    --text-color: #B9A38B;
+    --primary-color: #B9A38B;
+    --border-color: #51445A;
+    --input-bg: #382D40;
+    --input-text: #B9A38B;
+    --button-color: #B9A38B;
+    --button-text: #2C1F33;
 }
 
-/* Dark theme */
-body.dark {
-    --bg-color: #141414;
-    --card-color: #222222;
-    --text-color: #ffffff;
-    --primary-color: #8b83ff;
-    --border-color: #444444;
-    --input-bg: #292929;
-    --input-text: #ffffff;
+/*LIGHT THEME */
+body.light {
+    --bg-color: #B9A38B;
+    --card-color: #C9B69F;
+    --text-color: #2C1F33;
+    --primary-color: #2C1F33;
+    --border-color: #A28C75;
+    --input-bg: #C9B69F;
+    --input-text: #2C1F33;
+    --button-color: #2C1F33;
+    --button-text: #B9A38B;
 }
 
 
@@ -30,6 +33,7 @@ body {
     font-family: sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .page {
@@ -50,13 +54,14 @@ body {
     font-size: 25px;
     margin: 0;
     font-weight: bold;
+    color: var(--text-color);
 }
 
 .logo h2 {
     font-size: 25px;
     margin: 0;
     font-weight: bold;
-    color: var(--primary-color);
+    color: var(--text-color);
 }
 
 .logo h2 span {
@@ -92,7 +97,6 @@ body {
     margin-bottom: 15px;
 }
 
-
 .sidebar nav ul {
     list-style: none;
     padding: 0;
@@ -118,13 +122,13 @@ body {
 
 .sidebar nav ul li a:hover {
     background-color: var(--bg-color);
-    color: var(--primary-color);
+    color: var(--text-color);
     transform: translateX(4px);
 }
 
 .sidebar nav ul li a.active {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
 }
 
 
@@ -174,6 +178,9 @@ body {
     opacity: 0.6;
 }
 
+/* =====================================
+   THEME TOGGLE
+===================================== */
 
 .theme-toggle {
     width: 45px;
@@ -184,10 +191,12 @@ body {
     color: var(--text-color);
     font-size: 22px;
     cursor: pointer;
+    transition: 0.3s ease;
 }
 
 .theme-toggle:hover {
-    background-color: var(--primary-color);
+    background-color: var(--button-color);
+    color: var(--button-text);
     transform: scale(1.1);
 }
 
@@ -241,8 +250,8 @@ body {
 #edit-profile {
     width: 100%;
     padding: 10px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -257,7 +266,6 @@ body {
     align-items: stretch;
     margin-bottom: 30px;
 }
-
 
 .featured-movie {
     position: relative;
@@ -280,20 +288,18 @@ body {
     z-index: 0;
 }
 
-
 .featured-movie::before {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         to right,
-        rgba(0, 0, 0, 0.55),
-        rgba(0, 0, 0, 0.25),
-        rgba(0, 0, 0, 0.05)
+        rgba(44, 31, 51, 0.75),
+        rgba(44, 31, 51, 0.35),
+        transparent
     );
     z-index: 1;
 }
-
 
 .featured-content {
     position: absolute;
@@ -314,9 +320,8 @@ body {
     font-size: 15px;
     line-height: 1.7;
     margin-bottom: 20px;
-    color: #e0e0e0;
+    color: white;
 }
-
 
 .featured-badge {
     position: absolute;
@@ -324,19 +329,18 @@ body {
     left: 35px;
     z-index: 3;
     padding: 7px 14px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
     border-radius: 20px;
     font-size: 13px;
 }
-
 
 .trailer-btn {
     padding: 8px 16px;
     border: none;
     border-radius: 8px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
     font-size: 12px;
     cursor: pointer;
     transition: 0.3s;
@@ -376,10 +380,12 @@ body {
     gap: 8px;
     padding: 15px;
     background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 }
 
-.stat-item span {
+.stat-item span,
+.stat-item p {
     font-size: 14px;
     color: var(--text-color);
     opacity: 0.7;
@@ -387,14 +393,12 @@ body {
 
 .stat-item p {
     font-size: 13px;
-    color: var(--text-color);
-    opacity: 0.7;
     margin-bottom: 8px;
 }
 
 .stat-item strong {
     font-size: 25px;
-    color: var(--primary-color);
+    color: var(--text-color);
 }
 
 
@@ -415,7 +419,7 @@ body {
 }
 
 .section-header a {
-    color: var(--primary-color);
+    color: var(--text-color);
     text-decoration: none;
     font-weight: 600;
 }
@@ -441,8 +445,9 @@ body {
 
 .filter-btn.active,
 .filter-btn:hover {
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
+    border-color: var(--button-color);
 }
 
 .movie-sort {
@@ -465,14 +470,13 @@ body {
     align-items: stretch;
 }
 
-
 .movie-card,
 .explore-card {
     position: relative;
     min-width: 0;
     aspect-ratio: 2 / 3;
-    background-color: #171717;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
     border-radius: 14px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -483,16 +487,6 @@ body {
     transform: translateY(-5px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
-
-
-.inception-card,
-.interstellar-card,
-.batman-card,
-.the-batman-card,
-.explore-card {
-    background: #171717;
-}
-
 
 
 .explore-controls {
@@ -529,7 +523,7 @@ body {
 }
 
 .sort-control select:focus {
-    border-color: var(--primary-color);
+    border-color: var(--button-color);
 }
 
 .sort-control select option {
@@ -537,22 +531,6 @@ body {
     color: var(--input-text);
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    .explore-controls {
-        justify-content: flex-start;
-    }
-
-    .sort-control {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .sort-control select {
-        flex: 1;
-        max-width: 200px;
-    }
-}
 
 .movie-card > img,
 .explore-card > img {
@@ -565,7 +543,6 @@ body {
     object-position: center;
 }
 
-
 .movie-card::after,
 .explore-card::after {
     content: "";
@@ -574,10 +551,10 @@ body {
     z-index: 1;
     background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.25) 0%,
+        rgba(44, 31, 51, 0.2) 0%,
         transparent 35%,
-        rgba(0, 0, 0, 0.15) 50%,
-        rgba(0, 0, 0, 0.9) 100%
+        rgba(44, 31, 51, 0.25) 50%,
+        rgba(44, 31, 51, 0.95) 100%
     );
     pointer-events: none;
 }
@@ -595,21 +572,19 @@ body {
     pointer-events: none;
 }
 
-
 .rating-badge {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     padding: 5px 8px;
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(44, 31, 51, 0.85);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
     backdrop-filter: blur(8px);
 }
-
 
 .favorite-btn {
     display: flex;
@@ -618,9 +593,9 @@ body {
     width: 30px;
     height: 30px;
     padding: 0;
-    background: rgba(0, 0, 0, 0.6);
-    color: #999;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(44, 31, 51, 0.85);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
     border-radius: 50%;
     font-size: 16px;
     cursor: pointer;
@@ -628,18 +603,16 @@ body {
     transition: 0.2s ease;
 }
 
-
 .favorite-btn.active {
-    color: #ff334f;
+    color: #ff3b5c;
+    border-color: #ff3b5c;
 }
-
 
 .favorite-btn:hover {
     transform: scale(1.1);
-    background: #ff647d;
-    color: white;
+    background: var(--button-color);
+    color: var(--button-text);
 }
-
 
 .movie-card .movie-info,
 .explore-card .movie-info {
@@ -665,7 +638,7 @@ body {
 .movie-card .movie-info p,
 .explore-card .movie-info p {
     margin: 0 0 6px;
-    color: rgba(255, 255, 255, 0.85);
+    color: white;
     font-size: 10px;
     line-height: 1.4;
 }
@@ -674,10 +647,9 @@ body {
 .explore-card .movie-info strong {
     display: inline-block;
     margin: 0 0 5px;
-    color: white;
+    color: var(--text-color);
     font-size: 11px;
 }
-
 
 .movie-meta {
     display: flex;
@@ -689,8 +661,8 @@ body {
 
 .movie-meta span {
     padding: 4px 7px;
-    background: rgba(0, 0, 0, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(44, 31, 51, 0.85);
+    border: 1px solid var(--border-color);
     border-radius: 5px;
     color: white;
     font-size: 10px;
@@ -709,15 +681,14 @@ body {
     padding: 0;
 }
 
-
 .movie-card .status-btn {
     flex: 0 0 auto;
     min-width: 0;
     width: auto;
     padding: 5px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border-color);
     border-radius: 20px;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(44, 31, 51, 0.9);
     color: white;
     font-size: 10px;
     line-height: 1.3;
@@ -727,23 +698,23 @@ body {
 }
 
 .movie-card .status-btn:hover {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
+    background: var(--button-color);
+    border-color: var(--button-color);
+    color: var(--button-text);
     transform: translateY(-2px);
 }
 
 .movie-card .watched-btn {
-    background: var(--primary-color);
-    border-color: var(--primary-color);
-    color: white;
+    background: var(--button-color);
+    border-color: var(--button-color);
+    color: var(--button-text);
 }
 
 .movie-card .to-watch-btn,
 .movie-card .watch-btn {
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(44, 31, 51, 0.9);
     color: white;
 }
-
 
 .movie-card .movie-info .status-btn-actions {
     position: absolute;
@@ -751,7 +722,6 @@ body {
     bottom: -33px;
     padding: 0;
 }
-
 
 .explore-card .movie-info {
     bottom: 12px;
@@ -761,10 +731,10 @@ body {
 .add-movie {
     background-color: var(--card-color);
     padding: 25px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     margin-top: 25px;
 }
-
 
 #movie-form,
 .movie-form {
@@ -772,7 +742,6 @@ body {
     flex-direction: column;
     gap: 15px;
 }
-
 
 #movie-form input,
 #movie-form textarea,
@@ -790,7 +759,6 @@ body {
     font-size: 14px;
 }
 
-
 #movie-form input::placeholder,
 #movie-form textarea::placeholder,
 .movie-form input::placeholder,
@@ -799,13 +767,11 @@ body {
     opacity: 0.6;
 }
 
-
 #movie-form select option,
 .movie-form select option {
     background-color: var(--input-bg);
     color: var(--input-text);
 }
-
 
 #movie-form textarea,
 .movie-form textarea {
@@ -813,12 +779,11 @@ body {
     resize: vertical;
 }
 
-
 #movie-form button,
 .movie-form button {
     padding: 12px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -834,12 +799,13 @@ body {
 .about-content {
     background-color: var(--card-color);
     padding: 25px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     margin-top: 20px;
 }
 
 .about-content h3 {
-    color: var(--primary-color);
+    color: var(--text-color);
     font-size: 18px;
     margin-bottom: 12px;
 }
@@ -855,6 +821,7 @@ body {
 .setting-content {
     background-color: var(--card-color);
     padding: 25px;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     margin-top: 20px;
 }
@@ -885,8 +852,8 @@ body {
 
 .setting-content button {
     padding: 12px 20px;
-    background-color: var(--primary-color);
-    color: white;
+    background-color: var(--button-color);
+    color: var(--button-text);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -895,6 +862,213 @@ body {
 
 .setting-content button:hover {
     opacity: 0.85;
+}
+
+
+.movie-dialog {
+    width: 90%;
+    max-width: 880px;
+    max-height: 88vh;
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(185, 163, 139, 0.15),
+            transparent 40%
+        ),
+        linear-gradient(135deg, #382D40, #2C1F33);
+
+    color: var(--text-color);
+
+    box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(185, 163, 139, 0.12);
+
+    animation: modalAppear 0.55s cubic-bezier(.2,.8,.2,1);
+}
+
+.movie-dialog::backdrop {
+    background: rgba(20, 13, 24, 0.85);
+    backdrop-filter: blur(12px);
+    animation: backdropAppear 0.4s ease;
+}
+
+/* Animations */
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdropAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Modal content */
+
+.dialog-content {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    padding: 45px;
+    position: relative;
+}
+
+/* Movie poster */
+
+#dialog-image {
+    width: 270px;
+    height: 390px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 17px;
+    border: 1px solid var(--border-color);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.55),
+        0 0 25px rgba(185, 163, 139, 0.15);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease;
+}
+
+#dialog-image:hover {
+    transform: scale(1.045) rotate(-1deg);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(185, 163, 139, 0.25);
+}
+
+/* Information area */
+
+.dialog-info {
+    flex: 1;
+    min-width: 0;
+    animation: infoAppear 0.8s ease 0.1s both;
+}
+
+@keyframes infoAppear {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Movie title */
+
+.dialog-info h2 {
+    font-size: 35px;
+    font-weight: 750;
+    letter-spacing: 0.4px;
+    margin: 0 0 22px;
+    color: var(--text-color);
+}
+
+/* Movie metadata */
+
+.dialog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 32px;
+}
+
+.dialog-meta span {
+    padding: 9px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background: rgba(185, 163, 139, 0.12);
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.dialog-meta span:hover {
+    background: rgba(185, 163, 139, 0.25);
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Description heading */
+
+.dialog-info h3 {
+    font-size: 19px;
+    color: var(--text-color);
+    margin-bottom: 14px;
+}
+
+.dialog-info h3::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background: var(--button-color);
+}
+
+/* Movie description */
+
+.dialog-info p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-color);
+}
+
+/* Close button */
+
+.close-dialog {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: rgba(185, 163, 139, 0.12);
+    color: var(--text-color);
+    font-size: 26px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    z-index: 10;
+    pointer-events: all;
+}
+
+.close-dialog:hover {
+    background: var(--button-color);
+    color: var(--button-text);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 0 20px rgba(185, 163, 139, 0.25);
 }
 
 
@@ -935,6 +1109,20 @@ body {
 }
 
 @media (max-width: 600px) {
+    .explore-controls {
+        justify-content: flex-start;
+    }
+
+    .sort-control {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .sort-control select {
+        flex: 1;
+        max-width: 200px;
+    }
+
     .app {
         flex-direction: column;
     }
@@ -1048,256 +1236,6 @@ body {
         flex-wrap: wrap;
         gap: 10px;
     }
-}
-
-@media (max-width: 350px) {
-    .movie-grid,
-    .explore-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =====================================
-   CINETRACK - MAGIC MOVIE DETAILS MODAL
-===================================== */
-
-.movie-dialog {
-    width: 90%;
-    max-width: 880px;
-    max-height: 88vh;
-    padding: 0;
-    margin: auto;
-    overflow: hidden;
-
-    border: 1px solid rgba(160, 110, 255, 0.35);
-    border-radius: 24px;
-
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(119, 70, 210, 0.22),
-            transparent 40%
-        ),
-        linear-gradient(135deg, #171322, #09080f);
-
-    color: #ffffff;
-
-    box-shadow:
-        0 30px 100px rgba(0, 0, 0, 0.75),
-        0 0 50px rgba(145, 85, 255, 0.18);
-
-    animation: modalAppear 0.55s cubic-bezier(.2,.8,.2,1);
-}
-
-/* Background blur */
-
-.movie-dialog::backdrop {
-    background: rgba(5, 3, 12, 0.82);
-    backdrop-filter: blur(12px);
-    animation: backdropAppear 0.4s ease;
-}
-
-/* Modal entrance animation */
-
-@keyframes modalAppear {
-    from {
-        opacity: 0;
-        transform: translateY(35px) scale(0.92);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@keyframes backdropAppear {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* Main content */
-
-.dialog-content {
-    display: flex;
-    align-items: center;
-    gap: 38px;
-    padding: 45px;
-    position: relative;
-}
-
-/* Movie poster */
-
-#dialog-image {
-    width: 270px;
-    height: 390px;
-    flex-shrink: 0;
-
-    object-fit: cover;
-    border-radius: 17px;
-
-    border: 1px solid rgba(185, 140, 255, 0.6);
-
-    box-shadow:
-        0 15px 40px rgba(0, 0, 0, 0.55),
-        0 0 25px rgba(150, 90, 255, 0.35);
-
-    transition:
-        transform 0.45s ease,
-        box-shadow 0.45s ease;
-}
-
-#dialog-image:hover {
-    transform: scale(1.045) rotate(-1deg);
-
-    box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        0 0 45px rgba(170, 110, 255, 0.55);
-}
-
-/* Information area */
-
-.dialog-info {
-    flex: 1;
-    min-width: 0;
-    animation: infoAppear 0.8s ease 0.1s both;
-}
-
-@keyframes infoAppear {
-    from {
-        opacity: 0;
-        transform: translateX(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Movie title */
-
-.dialog-info h2 {
-    font-size: 35px;
-    font-weight: 750;
-    letter-spacing: 0.4px;
-
-    margin: 0 0 22px;
-
-    background: linear-gradient(
-        100deg,
-        #ffffff,
-        #c6a6ff,
-        #9862ef
-    );
-
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Movie metadata */
-
-.dialog-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 11px;
-    margin-bottom: 32px;
-}
-
-.dialog-meta span {
-    padding: 9px 15px;
-
-    border: 1px solid rgba(177, 132, 255, 0.3);
-    border-radius: 30px;
-
-    background: rgba(145, 91, 230, 0.13);
-    color: #d7c1ff;
-
-    font-size: 13px;
-    font-weight: 600;
-
-    backdrop-filter: blur(8px);
-
-    transition: all 0.3s ease;
-}
-
-.dialog-meta span:hover {
-    background: rgba(145, 91, 230, 0.3);
-    border-color: #ae83ff;
-    transform: translateY(-3px);
-}
-
-/* Description heading */
-
-.dialog-info h3 {
-    font-size: 19px;
-    color: #ffffff;
-    margin-bottom: 14px;
-}
-
-.dialog-info h3::after {
-    content: "";
-    display: block;
-
-    width: 48px;
-    height: 3px;
-
-    margin-top: 10px;
-    border-radius: 5px;
-
-    background: linear-gradient(
-        90deg,
-        #a66cff,
-        #6840bd
-    );
-}
-
-/* Movie description */
-
-.dialog-info p {
-    font-size: 15px;
-    line-height: 1.9;
-    color: #c7c1d3;
-}
-
-/* Close button */
-
-.close-dialog {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-    width: 39px;
-    height: 39px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(180, 140, 255, 0.25);
-    border-radius: 50%;
-    background: rgba(150, 100, 230, 0.12);
-    color: #ffffff;
-    font-size: 26px;
-    cursor: pointer;
-    transition: all 0.35s ease;
-    z-index: 10;
-    pointer-events: all;
-}
-
-.close-dialog:hover {
-    background: #9862ef;
-    color: #ffffff;
-    transform: rotate(90deg) scale(1.1);
-    box-shadow: 0 0 20px rgba(150, 90, 255, 0.5);
-}
-
-/* Responsive design */
-
-@media (max-width: 600px) {
 
     .movie-dialog {
         width: 93%;
@@ -1329,7 +1267,13 @@ body {
     }
 }
 
-/* Reduced motion accessibility */
+@media (max-width: 350px) {
+    .movie-grid,
+    .explore-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     .movie-dialog,

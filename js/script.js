@@ -1,32 +1,36 @@
 document.addEventListener("DOMContentLoaded", function() {
 
+// THEME TOGGLE
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.getElementById("theme-icon");
 
-/*theme toogle*/
+// Dark mode is the default
+document.body.classList.remove("light");
+
 if (themeToggle) {
     themeToggle.addEventListener("click", function() {
-    document.body.classList.toggle("dark");
-
-    if (themeIcon) {
-    themeIcon.textContent =
-     document.body.classList.contains("dark") ? "🌙" : "☀️";
+        const isLight = document.body.classList.toggle("light");
+        if (themeIcon) {
+                themeIcon.textContent = isLight ? "☀️" : "🌙";
             }
+
         });
-    }
+}
 
+// NAVIGATION
 
-//  NAVIGATION
+const navLinks = document.querySelectorAll(".nav-link");
+const pages = document.querySelectorAll(".page");
 
-    const navLinks = document.querySelectorAll(".nav-link");
-    const pages = document.querySelectorAll(".page");
+navLinks.forEach(function(link) {
 
-    navLinks.forEach(function(link) {
-        link.addEventListener("click", function(event) {
-            event.preventDefault();
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
 
-            const targetId = link.getAttribute("href").substring(1);
+            const targetId = href.substring(1);
             const targetPage = document.getElementById(targetId);
 
             if (!targetPage) return;
@@ -43,7 +47,9 @@ if (themeToggle) {
             link.classList.add("active");
 
             window.scrollTo(0, 0);
+
         });
+
     });
 
 
@@ -97,10 +103,13 @@ if (themeToggle) {
     ];
 
 
+
 // HTML SAFETY HELPER
 
     function escapeHTML(value) {
+
         return String(value).replace(/[&<>"']/g, function(character) {
+
             const entities = {
                 "&": "&amp;",
                 "<": "&lt;",
@@ -110,8 +119,48 @@ if (themeToggle) {
             };
 
             return entities[character];
+
         });
+
     }
+
+
+
+// SORT MOVIES
+
+
+    function sortMovies(movieArray, sortType) {
+
+        const sortedMovies = [...movieArray];
+
+        if (sortType === "newest") {
+            sortedMovies.sort(function(a, b) {
+                return b.id - a.id;
+            });
+        }
+
+        if (sortType === "year") {
+            sortedMovies.sort(function(a, b) {
+                return b.year - a.year;
+            });
+        }
+
+        if (sortType === "name" || sortType === "title") {
+            sortedMovies.sort(function(a, b) {
+                return a.title.localeCompare(b.title);
+            });
+        }
+
+        if (sortType === "rating") {
+            sortedMovies.sort(function(a, b) {
+                return b.rating - a.rating;
+            });
+        }
+
+        return sortedMovies;
+
+    }
+
 
 
 // DISPLAY MOVIE CARDS
@@ -120,6 +169,10 @@ if (themeToggle) {
     const myListContainer = document.getElementById("my-list-container");
     const favoritesGrid = document.getElementById("favorites-grid");
     const favoritesEmpty = document.getElementById("favorites-empty");
+
+    const dashboardSort = document.getElementById("sort-movies");
+    const myListSort = document.getElementById("sort-movie");
+
 
     function createMovieCard(movie) {
 
@@ -176,22 +229,40 @@ if (themeToggle) {
 
             </div>
         `;
+
     }
 
 
     function displayMovies() {
 
-        const allCards = movies.map(createMovieCard).join("");
+        // Dashboard sorting
+        const dashboardSortType = dashboardSort
+            ? dashboardSort.value
+            : "newest";
+
+        const dashboardMovies = sortMovies(movies, dashboardSortType);
+
+        // My List sorting
+        const myListSortType = myListSort
+            ? myListSort.value
+            : "title";
+
+        const myListMovies = sortMovies(movies, myListSortType);
 
         if (movieContainer) {
-            movieContainer.innerHTML = allCards;
+            movieContainer.innerHTML = dashboardMovies
+                .map(createMovieCard)
+                .join("");
         }
 
         if (myListContainer) {
-            myListContainer.innerHTML = allCards;
+            myListContainer.innerHTML = myListMovies
+                .map(createMovieCard)
+                .join("");
         }
 
         if (favoritesGrid) {
+
             const favoriteMovies = movies.filter(function(movie) {
                 return movie.favorite;
             });
@@ -199,21 +270,49 @@ if (themeToggle) {
             favoritesGrid.innerHTML = favoriteMovies
                 .map(createMovieCard)
                 .join("");
+
         }
 
         if (favoritesEmpty) {
+
             favoritesEmpty.style.display =
                 movies.some(function(movie) {
                     return movie.favorite;
                 }) ? "none" : "block";
+
         }
 
         displayStats();
         applyMovieFilters();
+
     }
 
 
+    // DASHBOARD SORT EVENT
+
+    if (dashboardSort) {
+
+        dashboardSort.addEventListener("change", function() {
+            displayMovies();
+        });
+
+    }
+
+
+    // MY LIST SORT EVENT
+
+    if (myListSort) {
+
+        myListSort.addEventListener("change", function() {
+            displayMovies();
+        });
+
+    }
+
+
+
 // DISPLAY STATISTICS
+
 
     function displayStats() {
 
@@ -232,14 +331,19 @@ if (themeToggle) {
         }).length;
 
         if (statItems.length >= 3) {
+
             statItems[0].textContent = totalMovies;
             statItems[1].textContent = watchedMovies;
             statItems[2].textContent = favoriteMovies;
+
         }
+
     }
 
 
+    
 // FAVORITE AND WATCH STATUS
+
 
     document.addEventListener("click", function(event) {
 
@@ -268,22 +372,32 @@ if (themeToggle) {
         }
 
         displayMovies();
+
     });
 
 
-// SEARCH MOVIES
+    // ==========================================
+    // SEARCH MOVIES
+    // ==========================================
 
     const searchInput = document.getElementById("movie-search");
 
     function searchMovies(searchValue) {
 
         return movies.filter(function(movie) {
-            return movie.title.toLowerCase().includes(searchValue);
+
+            return movie.title
+                .toLowerCase()
+                .includes(searchValue);
+
         });
+
     }
 
 
+
 // FILTER MOVIES
+
 
     const filterGroups = document.querySelectorAll(".movie-filters");
 
@@ -302,6 +416,7 @@ if (themeToggle) {
         }
 
         return true;
+
     }
 
 
@@ -352,9 +467,11 @@ if (themeToggle) {
 
                 card.style.display =
                     matchesSearch && matchesSelectedFilter ? "" : "none";
+
             });
 
         });
+
     }
 
 
@@ -373,6 +490,7 @@ if (themeToggle) {
                 button.classList.add("active");
 
                 applyMovieFilters();
+
             });
 
         });
@@ -381,14 +499,17 @@ if (themeToggle) {
 
 
     if (searchInput) {
+
         searchInput.addEventListener("input", function() {
             applyMovieFilters();
         });
+
     }
 
 
 
 // ADD NEW MOVIES
+    
 
     const movieForm = document.getElementById("movie-form");
 
@@ -409,7 +530,9 @@ if (themeToggle) {
             const description =
                 document.getElementById("movie-description").value.trim();
 
-            const imageFile = document.getElementById("movie-image").files[0];
+            const imageInput = document.getElementById("movie-image");
+
+            const imageFile = imageInput ? imageInput.files[0] : null;
 
             if (!title || !genre || !year) {
                 alert("Please enter the movie title, year, and genre.");
@@ -458,11 +581,15 @@ if (themeToggle) {
             displayMovies();
 
             alert("Movie added successfully!");
+
         });
+
     }
 
 
+
 // PROFILE DROPDOWN
+
 
     const profileBtn = document.getElementById("profile-btn");
     const profilePanel = document.getElementById("profile-panel");
@@ -497,69 +624,96 @@ if (themeToggle) {
 
     });
 
+ 
 
-    
-    displayMovies();
-
-    // 1. Select Modal Elements
-const movieDialog = document.getElementById("movie-dialog");
-const closeDialogButton = document.getElementById("close-dialog");
-
-const dialogImage = document.getElementById("dialog-image");
-const dialogTitle = document.getElementById("dialog-title");
-const dialogGenre = document.getElementById("dialog-genre");
-const dialogYear = document.getElementById("dialog-year");
-const dialogRating = document.getElementById("dialog-rating");
-const dialogDescription = document.getElementById("dialog-description");
+// MOVIE DETAILS DIALOG
 
 
-// 2. Open Modal When Movie Card Is Clicked
-document.addEventListener("click", function(event) {
+    const movieDialog = document.getElementById("movie-dialog");
+    const closeDialogButton = document.getElementById("close-dialog");
 
-    const card = event.target.closest(".movie-card");
+    const dialogImage = document.getElementById("dialog-image");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogGenre = document.getElementById("dialog-genre");
+    const dialogYear = document.getElementById("dialog-year");
+    const dialogRating = document.getElementById("dialog-rating");
+    const dialogDescription = document.getElementById("dialog-description");
 
-    if (!card) return;
 
-    if (event.target.closest("[data-action]")) return;
 
-    const movieId = Number(card.dataset.id);
+    document.addEventListener("click", function(event) {
 
-    const movie = movies.find(function(item) {
-        return item.id === movieId;
+        const card = event.target.closest(".movie-card");
+
+        if (!card) return;
+
+        if (event.target.closest("[data-action]")) return;
+
+        if (
+            !movieDialog ||
+            !dialogImage ||
+            !dialogTitle ||
+            !dialogGenre ||
+            !dialogYear ||
+            !dialogRating ||
+            !dialogDescription
+        ) {
+            return;
+        }
+
+        const movieId = Number(card.dataset.id);
+
+        const movie = movies.find(function(item) {
+            return item.id === movieId;
+        });
+
+        if (!movie) return;
+
+        dialogImage.src = movie.image || "";
+        dialogImage.alt = movie.title + " poster";
+        dialogImage.hidden = !movie.image;
+
+        dialogTitle.textContent = movie.title;
+        dialogGenre.textContent = movie.genre;
+        dialogYear.textContent = movie.year;
+        dialogRating.textContent = movie.rating + "/10";
+
+        dialogDescription.textContent =
+            movie.description || "No description available.";
+
+        if (typeof movieDialog.showModal === "function") {
+            movieDialog.showModal();
+        }
+
     });
 
-    if (!movie) return;
-
-    dialogImage.src = movie.image || "";
-    dialogImage.alt = movie.title + " poster";
-    dialogImage.hidden = !movie.image;
-
-    dialogTitle.textContent = movie.title;
-    dialogGenre.textContent = movie.genre;
-    dialogYear.textContent = movie.year;
-    dialogRating.textContent = movie.rating + "/10";
-    dialogDescription.textContent =
-        movie.description || "No description available.";
-
-    movieDialog.showModal();
-});
 
 
-// 3. Close Modal Using Close Button
-closeDialogButton.addEventListener("click", function(event) {
-    event.preventDefault();
-    movieDialog.close();
-});
 
+    if (closeDialogButton && movieDialog) {
 
-// 4. Close Modal When Clicking Outside
-movieDialog.addEventListener("click", function(event) {
+        closeDialogButton.addEventListener("click", function(event) {
 
-    if (event.target === movieDialog) {
-        movieDialog.close();
+            event.preventDefault();
+            movieDialog.close();
+
+        });
+
+        movieDialog.addEventListener("click", function(event) {
+
+            if (event.target === movieDialog) {
+                movieDialog.close();
+            }
+
+        });
+
     }
 
-});
+
+
+// INITIAL DISPLAY
+
+
+    displayMovies();
 
 });
-
