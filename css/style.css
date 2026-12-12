@@ -269,13 +269,14 @@ body {
 
 .featured-movie {
     position: relative;
-    height: 380px;
-    min-height: 380px;
+    height: 400px;
     width: 100%;
     margin: 0;
     padding: 0;
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
+    background: #211a29;
+    isolation: isolate;
 }
 
 .featured-image {
@@ -284,8 +285,13 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-    z-index: 0;
+    object-position: center 30%;
+    z-index: -2;
+    transition: transform 0.6s ease;
+}
+
+.featured-movie:hover .featured-image {
+    transform: scale(1.04)
 }
 
 .featured-movie::before {
@@ -293,10 +299,11 @@ body {
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        to right,
-        rgba(44, 31, 51, 0.75),
-        rgba(44, 31, 51, 0.35),
-        transparent
+        90deg,
+        rgba(24, 17, 30, 0.95) 0%,
+        rgba(24, 17, 30, 0.78) 35%,
+        rgba(24, 17, 30, 0.25) 75%,
+        rgba(24, 17, 30, 0.08) 100%
     );
     z-index: 1;
 }
@@ -304,9 +311,9 @@ body {
 .featured-content {
     position: absolute;
     z-index: 2;
-    left: 35px;
-    bottom: 25px;
-    max-width: 56%;
+    left: 38px;
+    bottom: 38px;
+    max-width: 52%;
     color: white;
 }
 
@@ -318,39 +325,72 @@ body {
 
 .featured-content p {
     font-size: 15px;
-    line-height: 1.7;
+    line-height: 1.8;
     margin-bottom: 20px;
-    color: white;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .featured-badge {
     position: absolute;
     top: 25px;
-    left: 35px;
+    left: 30px;
     z-index: 3;
-    padding: 7px 14px;
+    padding: 8px 16px;
     background-color: var(--button-color);
     color: var(--button-text);
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 }
 
 .trailer-btn {
-    padding: 8px 16px;
+    padding: 11px 21px;
     border: none;
     border-radius: 8px;
     background-color: var(--button-color);
     color: var(--button-text);
-    font-size: 12px;
+    font-size: 13px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.3s ease;
 }
 
 .trailer-btn:hover {
-    transform: scale(1.05);
+    transform: translateY(-3px);
     opacity: 0.9;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
+@media (max-width: 900px){
+    .dashboard-featured-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .featured-movie {
+        height: 340px;
+    }
+}
+
+.featured-content {
+    left: 22px;
+    bottom: 25px;
+    max-width: 75%;
+}
+
+.featured-content h1 {
+    font-size: 25px;
+}
+
+.featured-content p {
+    font-size: 25px;
+}
+
+.featured-badge {
+    left: 22px;
+    top: 20px;
+}
 
 .movie-status {
     display: flex;

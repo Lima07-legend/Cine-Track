@@ -710,6 +710,63 @@ navLinks.forEach(function(link) {
     }
 
 
+// FEATURED MOVIE SLIDER
+
+const featuredTitle = document.getElementById("featured-title");
+const featuredDescription = document.getElementById("featured-description");
+const featuredImage = document.getElementById("featured-image");
+
+console.log(featuredTitle);
+console.log(featuredDescription);
+console.log(featuredImage);
+
+const featuredMovies = [
+    {
+        title: "Red Notice",
+        description: "A new threat emerges in the world of international crime.",
+        image: "assests/images/rednotice.jpg.jpeg"
+    },
+    {
+        title: "Hope",
+        description: "A dertermind young woman faces life's challenges while holding on to hope for a brighter future.",
+        image: "assests/images/hope.jpg.jpeg"
+    },
+    {
+        title: "Nobody",
+        description: "An underestimated family man reveals his hidden past when he is pushed into a dangerous confrontation.",
+        image: "assests/images/nobody.jpg.jpeg"
+    }
+];
+
+let currentIndex = 0;
+
+function showFeaturedMovie() {
+
+    const movie = featuredMovies[currentIndex];
+
+    featuredTitle.textContent = movie.title;
+    featuredDescription.textContent = movie.description;
+    featuredImage.src = movie.image;
+    featuredImage.alt = movie.title + " Featured movie";
+
+}
+
+// Display first movie
+if (featuredTitle && featuredDescription && featuredImage) {
+
+    showFeaturedMovie();
+
+    setInterval(function() {
+
+        currentIndex = (currentIndex + 1) % featuredMovies.length;
+
+        showFeaturedMovie();
+
+    }, 5000);
+
+}
+console.log("Featured slider is running!");
+
 
 // INITIAL DISPLAY
 
