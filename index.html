@@ -6,6 +6,7 @@
     <title>CineTrack</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js" defer></script>
     <script src="js/script.js" defer></script>
 </head>
 
@@ -89,7 +90,7 @@
                         <button class="trailer-btn" type="button">Watch Trailer</button>
                     </div>
 
-                    <img id="featured-image" src="assests/images/rednotice.jpg.jpeg" alt="Red Notice Featured movie" class="featured-image">
+                    <img id="featured-image" src="assests/images/rednotice.jpg.jpeg" alt="Red Notice Featured movie"class="featured-image">
 
                 </section>
 
@@ -115,6 +116,15 @@
                 </aside>
 
             </div>
+
+            <!--Popular movies-->
+            <section class="popular-movies">
+                <div class="section-header">
+                    <h2>Popular Movies</h2>
+                    <p>Discover what is popular on TMDB</p>
+                </div>
+                <div class="movie-grid" id="popular-row"></div>
+            </section>
 
 
             <!-- MY MOVIE LIST -->

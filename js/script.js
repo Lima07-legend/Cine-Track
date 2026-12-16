@@ -232,6 +232,24 @@ navLinks.forEach(function(link) {
 
     }
 
+// Display popular movies from TMDB
+    async function loadPopularMovies() {
+    const popularContainer = document.getElementById("popular-row");
+
+    try {
+        const popularMovies = await CineTrackAPI.getPopularMovies();
+
+        popularContainer.innerHTML = popularMovies
+            .map(movie => createMovieCard(movie))
+            .join("");
+
+    } catch (error) {
+        console.error("Could not load popular movies:", error);
+
+        popularContainer.innerHTML = "<p>Could not load movies. Please try again.</p>";
+    }
+}
+
 
     function displayMovies() {
 
@@ -772,5 +790,6 @@ console.log("Featured slider is running!");
 
 
     displayMovies();
+    loadPopularMovies();
 
 });
