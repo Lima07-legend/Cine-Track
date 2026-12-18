@@ -66,14 +66,20 @@
 
                 <img src="assests/images/profile.jpg.jpeg" alt="User Profile">
 
-                <h3>Lima Wyar</h3>
-
                 <div class="profile-info">
-                    <p><strong>Username: Liam</strong></p>
-                    <p><strong>Email: limawyar@gmail.com</strong></p>
+                    <p><strong>Name:</strong> <span id="profile-name">Lima Wyar</span></p>
+                    <p><strong>Username:</strong> <span id="profile-username">liam</span></p>
+                    <p><strong>Email:</strong> <span id="profile-email">limawyar@gmail.com</span></p>
                 </div>
 
-                <button id="edit-profile" type="button">Edit Profile</button>
+                <button type="button" id="edit-profile">Edit Profile</button>
+                <form id="edit-profile-form" hidden>
+                    <input type="text" id="edit-name" placeholder="Your name" required>
+                    <input type="text" id="edit-username" placeholder="Username" required>
+                    <input type="email" id="edit-email" placeholder="Email address" required>
+                    <button type="submit">Save Changes</button>
+                    <button type="button" id="cancel-edit">Cancel</button>
+                </form>
 
             </div>
 
@@ -127,27 +133,6 @@
             </section>
 
 
-            <!-- MY MOVIE LIST -->
-            <section class="my-list">
-
-                <div class="section-header">
-                    <h2>In My List</h2>
-                    <a href="#my-list">See all</a>
-                </div>
-
-                <div class="movie-filters">
-                    <button class="filter-btn active" type="button">All</button>
-                    <button class="filter-btn" type="button">To Watch</button>
-                    <button class="filter-btn" type="button">Watched</button>
-                    <button class="filter-btn" type="button">Favorites</button>
-                </div>
-
-                <div class="movie-grid" id="movie-container">
-                </div>
-
-            </section>
-
-
             <!-- EXPLORE MOVIES -->
             <section class="explore-movies">
 
@@ -155,20 +140,7 @@
                     <h2>Explore Movies</h2>
                     <p>Discover new movies</p>
                 </div>
-
-                <div class="explore-controls">
-
-                    <div class="sort-control">
-                        <label for="sort-movies">Sort By:</label>
-
-                        <select id="sort-movies">
-                            <option value="newest">Newest First</option>
-                            <option value="year">Release Year</option>
-                            <option value="name">Movie Name (A-Z)</option>
-                        </select>
-                    </div>
-
-                </div>
+                
 
                 <div class="explore-grid">
 
