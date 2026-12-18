@@ -215,7 +215,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 </button>
             `;
     }
-
     return `
             <div class="movie-card" data-id="${movie.id}">
 
@@ -265,6 +264,15 @@ document.addEventListener("DOMContentLoaded", function () {
         `;
   }
 
+  function displayCards(movieArray, source = "dashboard") {
+      return movieArray
+        .map(function (movie) {
+          return createMovieCard(movie, source);
+        })
+        .join("");
+    }
+
+
   // LOAD POPULAR MOVIES FROM TMDB
 
   async function loadPopularMovies() {
@@ -278,11 +286,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       popularMoviesData = results;
 
-      popularContainer.innerHTML = popularMoviesData
-        .map(function (movie) {
-          return createMovieCard(movie, "popular");
-        })
-        .join("");
+      popularContainer.innerHTML = displayCards(popularMoviesData, "popular");
     } catch (error) {
       console.error("Could not load movies:", error);
 
@@ -354,11 +358,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      popularContainer.innerHTML = results
-        .map(function (movie) {
-          return createMovieCard(movie, "popular");
-        })
-        .join("");
+      popularContainer.innerHTML = displayCards(results, "popular");
     } catch (error) {
       if (requestId !== searchRequestId) return;
 
@@ -636,7 +636,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   });
-
 
   // ADD NEW MOVIES
 

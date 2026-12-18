@@ -279,27 +279,115 @@ CineTrack/
 ├── index.html
 │
 ├── pages/
-│   ├── dashboard.html
-│   ├── my-list.html
-│   ├── favorites.html
-│   ├── explore.html
-│   ├── about.html
-│   └── settings.html
+│   ├── index.html
 │
 ├── css/
 │   └── style.css
 │
 ├── js/
-│   ├── main.js
-│   ├── movies.js
-│   ├── favorites.js
-│   ├── my-list.js
-│   ├── search.js
-│   └── settings.js
+│   ├── script.js
+│   ├── api.js
+
 │
 ├── assets/
 │   ├── images/
 │   └── icons/
 │
 └── CineTrack.md
+
+TMDB API Integration
+
+1. API Overview
+
+CineTrack uses The Movie Database (TMDB) API to retrieve real movie information.
+
+The application uses two API endpoints:
+Popular Movies
+Search Movies
+
+The API data is fetched, cleaned, and transformed into CineTrack's movie object structure before it is displayed.
+
+2. Popular Movies Endpoint
+
+Endpoint URL:
+https://api.themoviedb.org/3/movie/popular
+
+Purpose:
+This endpoint retrieves a list of currently popular movies from TMDB.
+
+Query Parameters:
+api_key: Authenticates the API request.
+language: Specifies the language of the movie information.
+page: Specifies the results page.
+
+Example Response Structure:
+
+{ "page": 1, "results": [ { "id": 123, "title": "Example Movie", "original_title": "Example Movie", "release_date": "2025-06-15", "genre_ids": [28, 12], "vote_average": 8.5, "poster_path": "/example.jpg", "overview": "An example movie description." } ], "total_pages": 10, "total_results": 200 } 
+
+The results property contains an array of movie objects.
+
+CineTrack retrieves this array and transforms each movie using cleanMovieData().
+
+3. Search Movies Endpoint
+
+Endpoint URL:
+https://api.themoviedb.org/3/search/movie
+
+Purpose:
+This endpoint searches for movies based on a title entered by the user.
+
+Query Parameters:
+api_key: Authenticates the API request.
+query: Contains the movie title entered by the user.
+language: Specifies the language of the results.
+page: Specifies the results page.
+
+Example Response Structure:
+
+{ "page": 1, "results": [ { "id": 456, "title": "Another Example", "original_title": "Another Example", "release_date": "2024-03-20", "genre_ids": [18, 53], "vote_average": 7.8, "poster_path": "/another.jpg", "overview": "Another example movie description." } ], "total_pages": 5, "total_results": 50 } 
+
+Like the Popular Movies endpoint, the search endpoint stores its movie results inside the results array.
+
+CineTrack transforms these results into the same movie object structure used throughout the application.
+
+4. Movie Data Transformation
+
+TMDB provides movie information in its own data structure. However, CineTrack needs a consistent structure to display and manage movies.
+
+The cleanMovieData() function transforms the original API data into the following structure:
+
+{ id: 123, title: "Example Movie", year: "2025", genre: "Action / Adventure", rating: "8.5", image: "https://image.tmdb.org/t/p/w500/example.jpg", description: "An example movie description.", watched: false, favorite: false } 
+
+Data Transformation Mapping
+
+TMDB PropertyCineTrack PropertyTransformationididUsed directlytitletitleUses original title as a fallbackrelease_dateyearExtracts the release yeargenre_idsgenreConverts genre IDs into genre namesvote_averageratingConverts to a number and formats to one decimal placeposter_pathimageCombines the poster path with the image base URLoverviewdescriptionUses a default description if unavailableNot provided by TMDBwatchedInitially set to falseNot provided by TMDBfavoriteInitially set to false 
+
+5. Explanation of Data Cleaning
+
+The cleanMovieData() function makes the API data consistent and easier to use throughout CineTrack.
+It performs several operations:
+
+Title: Uses the movie title or original title if the main title is unavailable.
+Release Year: Extracts the year from the release date.
+Genre: Converts numeric genre IDs into readable genre names using GENRE_MAP.
+Rating: Formats the movie rating to one decimal place.
+Poster: Creates a complete image URL using the TMDB image base URL.
+Description: Provides a default message if the movie overview is unavailable.
+User Properties: Initializes watched and favorite as false because these are CineTrack properties rather than TMDB data.
+
+This process ensures that both API endpoints return movie objects with the same structure.
+
+6. Fetching and Displaying Data
+
+CineTrack uses separate functions for fetching and displaying movie information.
+
+getPopularMovies() fetches popular movies and returns cleaned movie objects.
+searchTMDBMovies() searches for movies and returns cleaned movie objects.
+cleanMovieData() transforms individual API movie objects.
+The movie-card rendering function generates HTML using the cleaned movie objects.
+
+The application also checks whether API requests are successful and handles empty search input and unsuccessful requests.
+
+Conclusion:
+The TMDB API integration allows CineTrack to display real movie information instead of relying only on manually created movie data. Separating fetching, data transformation, and card generation makes the application easier to understand, maintain, and improve.
 
