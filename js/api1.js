@@ -1,10 +1,8 @@
 // ==========================================
-// 1. TMDB API CONFIGURATION
+// 1. API CONFIGURATION
 // ==========================================
 
-const TMDB_API_KEY = "220ca886a35f864f29c05735701cfebb";
-
-const TMDB_BASE_URL = "https://api.themoviedb.org/3";
+const WORKER_URL = "https://cinetrack-api.limawyar.workers.dev";
 const TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
 // ==========================================
@@ -59,11 +57,7 @@ function cleanMovieData(movie) {
 // ==========================================
 
 export async function getPopularMovies() {
-  const url = new URL(`${TMDB_BASE_URL}/movie/popular`);
-
-  url.searchParams.set("api_key", TMDB_API_KEY);
-  url.searchParams.set("language", "en-US");
-  url.searchParams.set("page", "1");
+  const url = `${WORKER_URL}/movie/popular`;
 
   const response = await fetch(url);
 
@@ -85,12 +79,9 @@ export async function searchTMDBMovies(searchTitle) {
     return [];
   }
 
-  const url = new URL(`${TMDB_BASE_URL}/search/movie`);
+  const url = new URL(`${WORKER_URL}/search/movie`);
 
-  url.searchParams.set("api_key", TMDB_API_KEY);
-  url.searchParams.set("query", searchTitle);
-  url.searchParams.set("language", "en-US");
-  url.searchParams.set("page", "1");
+  url.searchParams.set("query", searchTitle.trim());
 
   const response = await fetch(url);
 
