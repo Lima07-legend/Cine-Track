@@ -26,18 +26,18 @@ This step identifies the information that CineTrack needs to store and use.
 
 ## 1.1 Movie Data
 
-| Variable Name | Data Type | Description | Example |
-|---|---|---|---|
-| id | Number | Unique ID of the movie | 1 |
-| movieTitle | String | Title of the movie | The Dark Knight |
-| rating | Number | Rating of the movie | 10 |
-| isFavorite | Boolean | Whether the movie is a favorite | true |
-| genre | String | Genre of the movie | Action |
-| isWatched | Boolean | Whether the movie has been watched | false |
-| poster | String | Movie poster image path or URL | poster.jpg |
-| plot | String | Description or plot of the movie | A superhero movie |
-| review | String | User's review of the movie | Amazing movie |
-| year | Number | Year the movie was released | 2008 |
+| Variable Name | Data Type | Description                        | Example           |
+| ------------- | --------- | ---------------------------------- | ----------------- |
+| id            | Number    | Unique ID of the movie             | 1                 |
+| movieTitle    | String    | Title of the movie                 | The Dark Knight   |
+| rating        | Number    | Rating of the movie                | 10                |
+| isFavorite    | Boolean   | Whether the movie is a favorite    | true              |
+| genre         | String    | Genre of the movie                 | Action            |
+| isWatched     | Boolean   | Whether the movie has been watched | false             |
+| poster        | String    | Movie poster image path or URL     | poster.jpg        |
+| plot          | String    | Description or plot of the movie   | A superhero movie |
+| review        | String    | User's review of the movie         | Amazing movie     |
+| year          | Number    | Year the movie was released        | 2008              |
 
 ## 1.2 Explanation of Data Types
 
@@ -68,7 +68,7 @@ movieTitle Check if search input is not empty Movie cards Searches for movies by
 sortType Check whether sort type is valid Sorted movie cards Sorts movies by highest rating, newest year, or title
 Check if movie exists Movie details card Displays complete movie information
 id, review, rating Check movie ID, review input, and rating No direct output Saves a user's review and rating
- 
+
 2.2 Additional Actions
 Inputs (Parameters) Checks Output Description
 Check if movie is in Favorites Updated Favorites list Removes a movie from Favorites
@@ -152,7 +152,7 @@ rating
 isFavorite
 isWatched
 id
- 
+
 Page2 - My list
 Purpose
 My List stores movies that the user wants to watch later.
@@ -322,7 +322,7 @@ page: Specifies the results page.
 
 Example Response Structure:
 
-{ "page": 1, "results": [ { "id": 123, "title": "Example Movie", "original_title": "Example Movie", "release_date": "2025-06-15", "genre_ids": [28, 12], "vote_average": 8.5, "poster_path": "/example.jpg", "overview": "An example movie description." } ], "total_pages": 10, "total_results": 200 } 
+{ "page": 1, "results": [ { "id": 123, "title": "Example Movie", "original_title": "Example Movie", "release_date": "2025-06-15", "genre_ids": [28, 12], "vote_average": 8.5, "poster_path": "/example.jpg", "overview": "An example movie description." } ], "total_pages": 10, "total_results": 200 }
 
 The results property contains an array of movie objects.
 
@@ -344,7 +344,7 @@ page: Specifies the results page.
 
 Example Response Structure:
 
-{ "page": 1, "results": [ { "id": 456, "title": "Another Example", "original_title": "Another Example", "release_date": "2024-03-20", "genre_ids": [18, 53], "vote_average": 7.8, "poster_path": "/another.jpg", "overview": "Another example movie description." } ], "total_pages": 5, "total_results": 50 } 
+{ "page": 1, "results": [ { "id": 456, "title": "Another Example", "original_title": "Another Example", "release_date": "2024-03-20", "genre_ids": [18, 53], "vote_average": 7.8, "poster_path": "/another.jpg", "overview": "Another example movie description." } ], "total_pages": 5, "total_results": 50 }
 
 Like the Popular Movies endpoint, the search endpoint stores its movie results inside the results array.
 
@@ -356,11 +356,11 @@ TMDB provides movie information in its own data structure. However, CineTrack ne
 
 The cleanMovieData() function transforms the original API data into the following structure:
 
-{ id: 123, title: "Example Movie", year: "2025", genre: "Action / Adventure", rating: "8.5", image: "https://image.tmdb.org/t/p/w500/example.jpg", description: "An example movie description.", watched: false, favorite: false } 
+{ id: 123, title: "Example Movie", year: "2025", genre: "Action / Adventure", rating: "8.5", image: "https://image.tmdb.org/t/p/w500/example.jpg", description: "An example movie description.", watched: false, favorite: false }
 
 Data Transformation Mapping
 
-TMDB PropertyCineTrack PropertyTransformationididUsed directlytitletitleUses original title as a fallbackrelease_dateyearExtracts the release yeargenre_idsgenreConverts genre IDs into genre namesvote_averageratingConverts to a number and formats to one decimal placeposter_pathimageCombines the poster path with the image base URLoverviewdescriptionUses a default description if unavailableNot provided by TMDBwatchedInitially set to falseNot provided by TMDBfavoriteInitially set to false 
+TMDB PropertyCineTrack PropertyTransformationididUsed directlytitletitleUses original title as a fallbackrelease_dateyearExtracts the release yeargenre_idsgenreConverts genre IDs into genre namesvote_averageratingConverts to a number and formats to one decimal placeposter_pathimageCombines the poster path with the image base URLoverviewdescriptionUses a default description if unavailableNot provided by TMDBwatchedInitially set to falseNot provided by TMDBfavoriteInitially set to false
 
 5. Explanation of Data Cleaning
 
@@ -391,3 +391,4 @@ The application also checks whether API requests are successful and handles empt
 Conclusion:
 The TMDB API integration allows CineTrack to display real movie information instead of relying only on manually created movie data. Separating fetching, data transformation, and card generation makes the application easier to understand, maintain, and improve.
 
+```

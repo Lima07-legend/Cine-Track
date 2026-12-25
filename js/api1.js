@@ -58,7 +58,7 @@ function cleanMovieData(movie) {
 // 4. FETCH POPULAR MOVIES
 // ==========================================
 
-async function getPopularMovies() {
+export async function getPopularMovies() {
   const url = new URL(`${TMDB_BASE_URL}/movie/popular`);
 
   url.searchParams.set("api_key", TMDB_API_KEY);
@@ -80,7 +80,7 @@ async function getPopularMovies() {
 // 5. SEARCH MOVIES ON TMDB
 // ==========================================
 
-async function searchTMDBMovies(searchTitle) {
+export async function searchTMDBMovies(searchTitle) {
   if (!searchTitle.trim()) {
     return [];
   }
@@ -102,12 +102,3 @@ async function searchTMDBMovies(searchTitle) {
 
   return data.results.map(cleanMovieData);
 }
-
-// ==========================================
-// 6. MAKE API FUNCTIONS AVAILABLE
-// ==========================================
-
-window.CineTrackAPI = {
-  getPopularMovies,
-  searchTMDBMovies,
-};

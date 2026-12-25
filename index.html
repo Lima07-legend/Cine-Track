@@ -6,8 +6,8 @@
     <title>CineTrack</title>
 
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/api.js" defer></script>
-    <script src="js/script.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script type="module" src="js/app.js"></script>
   </head>
 
   <body>
@@ -20,12 +20,47 @@
 
         <nav>
           <ul>
-            <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
-            <li><a href="#my-list" class="nav-link">My List</a></li>
-            <li><a href="#favorites" class="nav-link">Favorites</a></li>
-            <li><a href="#explore" class="nav-link">Explore</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#settings" class="nav-link">Settings</a></li>
+            <li>
+  <a href="#dashboard" class="nav-link active">
+    <i data-lucide="layout-dashboard"></i>
+    <span>Dashboard</span>
+  </a>
+</li>
+
+<li>
+  <a href="#my-list" class="nav-link">
+    <i data-lucide="clapperboard"></i>
+    <span>My List</span>
+  </a>
+</li>
+
+<li>
+  <a href="#favorites" class="nav-link">
+    <i data-lucide="heart"></i>
+    <span>Favorites</span>
+  </a>
+</li>
+
+<li>
+  <a href="#explore" class="nav-link">
+    <i data-lucide="compass"></i>
+    <span>Explore</span>
+  </a>
+</li>
+
+<li>
+  <a href="#about" class="nav-link">
+    <i data-lucide="info"></i>
+    <span>About</span>
+  </a>
+</li>
+
+<li>
+  <a href="#settings" class="nav-link">
+    <i data-lucide="settings"></i>
+    <span>Settings</span>
+  </a>
+</li>
           </ul>
         </nav>
       </aside>
@@ -57,46 +92,78 @@
 
           <!-- PROFILE PANEL -->
           <div class="profile-panel" id="profile-panel">
-            <button id="close-profile" type="button">Close</button>
+            <button id="close-profile" class="close-profile" type="button">
+              × Close
+            </button>
 
-            <img src="assests/images/profile.jpg.jpeg" alt="User Profile" />
+            <div class="profile-avatar">
+              <img src="assests/images/profile.jpg.jpeg" alt="User profile" />
+              <h3>Profile</h3>
+            </div>
 
             <div class="profile-info">
               <p>
+                <span class="profile-icon">👤</span>
                 <strong>Name:</strong> <span id="profile-name">Lima Wyar</span>
               </p>
               <p>
+                <span class="profile-icon">@</span>
                 <strong>Username:</strong>
                 <span id="profile-username">liam</span>
               </p>
               <p>
+                <span class="profile-icon">✉️</span>
                 <strong>Email:</strong>
                 <span id="profile-email">limawyar@gmail.com</span>
               </p>
             </div>
 
-            <button type="button" id="edit-profile">Edit Profile</button>
+            <button type="button" id="edit-profile" class="edit-profile-btn">
+              ✏ Edit Profile
+            </button>
             <form id="edit-profile-form" hidden>
-              <input
-                type="text"
-                id="edit-name"
-                placeholder="Your name"
-                required
-              />
-              <input
-                type="text"
-                id="edit-username"
-                placeholder="Username"
-                required
-              />
-              <input
-                type="email"
-                id="edit-email"
-                placeholder="Email address"
-                required
-              />
-              <button type="submit">Save Changes</button>
-              <button type="button" id="cancel-edit">Cancel</button>
+              <div class="input-group">
+                <label for="edit-name">👤 Name</label>
+                <input
+                  type="text"
+                  id="edit-name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="edit-username">@ Username</label>
+                <input
+                  type="text"
+                  id="edit-username"
+                  placeholder="Username"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="edit-email">✉️ Email</label>
+                <input
+                  type="email"
+                  id="edit-email"
+                  placeholder="Email address"
+                  required
+                />
+              </div>
+
+              <div class="profile-actions">
+                <button type="submit" class="save-profile-btn">
+                  Save changes
+                </button>
+                <button
+                  type="button"
+                  class="cancel-profile-btn"
+                  id="cancel-edit-btn"
+                >
+                  Cancel
+                </button>
+              </div>
             </form>
           </div>
 
